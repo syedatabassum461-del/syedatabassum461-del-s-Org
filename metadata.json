@@ -1,0 +1,8 @@
+{
+  "name": "City Life Simulator 3D",
+  "description": "An open-world 3D city life simulator featuring third-person exploration, realistic driving physics, jobs and missions, properties, dynamic weather and day/night cycles, traffic AI, and full PC & mobile controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -160,9 +160,17 @@ export function createWeatherSystem(
       targetScene.fog.density = fogDensity;
     }
 
-    // Wet road reflections during rain
-    city.roadMaterial.roughness = weather === 'rainy' ? 0.16 : 0.85;
-    city.roadMaterial.metalness = weather === 'rainy' ? 0.42 : 0.06;
+    // Physically-plausible surface response: rain darkens asphalt and creates broad,
+    // soft highlights; dry asphalt remains rough rather than looking like polished metal.
+    const wetRoad = weather === 'rainy';
+    city.roadMaterial.roughness = wetRoad ? 0.22 : 0.82;
+    city.roadMaterial.metalness = wetRoad ? 0.14 : 0.025;
+    city.roadMaterial.envMapIntensity = wetRoad ? 1.35 : 0.55;
+
+    // Keep glass facades reflective but not mirror-like.
+    city.glassMaterial.roughness = 0.28;
+    city.glassMaterial.metalness = 0.32;
+    city.glassMaterial.envMapIntensity = 1.15;
 
     // Night lighting: headlights, street lamps, skyscraper windows
     const lightsOn = daylight < 0.35 || weather === 'rainy' || weather === 'foggy';

@@ -170,7 +170,6 @@ export class CityEngine {
     this.renderer.toneMappingExposure = 1.1;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
-    this.applyQualityPreset(initialSave.settings.quality);
 
     container.appendChild(this.renderer.domElement);
 
@@ -192,6 +191,8 @@ export class CityEngine {
     this.scene.add(this.cityHandles.cityGroup);
 
     this.weatherSystem = createWeatherSystem(this.scene, this.isSoftwareGl);
+    // Apply quality after the weather system exists so sun-shadow resolution matches the preset.
+    this.applyQualityPreset(initialSave.settings.quality);
     this.aiManager = new CityAIManager(this.textures.contactShadowTex);
     this.scene.add(this.aiManager.group);
 
@@ -325,30 +326,36 @@ export class CityEngine {
   }
 
   public applyQualityPreset(preset: QualityPreset) {
+    const maxDpr = window.devicePixelRatio || 1;
+
+    // Software renderers and low-end devices stay on a predictable, lightweight path.
     if (this.isSoftwareGl) {
       this.renderer.setPixelRatio(1);
       this.renderer.shadowMap.enabled = false;
+      this.renderer.toneMappingExposure = 1.0;
       return;
     }
-    const maxDpr = window.devicePixelRatio || 1;
-    switch (preset) {
-      case 'low':
-        this.renderer.setPixelRatio(1);
-        this.renderer.shadowMap.enabled = false;
-        break;
-      case 'medium':
-        this.renderer.setPixelRatio(Math.min(1.25, maxDpr));
-        this.renderer.shadowMap.enabled = true;
-        break;
-      case 'high':
-        this.renderer.setPixelRatio(Math.min(1.75, maxDpr));
-        this.renderer.shadowMap.enabled = true;
-        break;
-      case 'ultra':
-        this.renderer.setPixelRatio(Math.min(2.0, maxDpr));
-        this.renderer.shadowMap.enabled = true;
-        break;
-    }
+
+    const presetConfig: Record<QualityPreset, { pixelRatio: number; shadowSize: number; exposure: number }> = {
+      low: { pixelRatio: 1.0, shadowSize: 512, exposure: 1.0 },
+      medium: { pixelRatio: 1.25, shadowSize: 1024, exposure: 1.03 },
+      high: { pixelRatio: 1.6, shadowSize: 1536, exposure: 1.05 },
+      ultra: { pixelRatio: 1.9, shadowSize: 2048, exposure: 1.07 },
+    };
+    const config = presetConfig[preset];
+
+    this.renderer.setPixelRatio(Math.min(config.pixelRatio, maxDpr));
+    this.renderer.shadowMap.enabled = preset !== 'low';
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.shadowMap.autoUpdate = true;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = config.exposure;
+    this.renderer.shadowMap.needsUpdate = true;
+
+    // Higher presets sharpen sunlight shadows without changing simulation or controls.
+    this.weatherSystem.sunLight.shadow.mapSize.set(config.shadowSize, config.shadowSize);
+    this.weatherSystem.sunLight.shadow.camera.updateProjectionMatrix();
+    this.weatherSystem.sunLight.shadow.needsUpdate = true;
   }
 
   public setPhase(next: GamePhase) {

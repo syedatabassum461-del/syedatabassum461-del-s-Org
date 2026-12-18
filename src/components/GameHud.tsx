@@ -19,6 +19,7 @@ import { CITY_DATA, ROAD_COORDS } from '../game/cityLayout';
 import { ActiveModal, HudSnapshot } from '../game/types';
 
 interface GameHudProps {
+  playerName: string;
   hud: HudSnapshot;
   muted: boolean;
   onToggleMute: () => void;
@@ -38,6 +39,7 @@ function formatClock(hours: number): string {
 }
 
 export const GameHud: React.FC<GameHudProps> = ({
+  playerName,
   hud,
   muted,
   onToggleMute,
@@ -168,8 +170,11 @@ export const GameHud: React.FC<GameHudProps> = ({
     <div className="realistic-hud fixed inset-0 z-10 pointer-events-none p-3 sm:p-5 flex flex-col justify-between">
       {/* TOP BAR: Minimap (Left), Active Mission (Center), Stats & Utility Icons (Right) */}
       <div className="flex items-start justify-between gap-3">
-        {/* Top-Left: Minimap + District/Clock */}
+        {/* Top-Left: Player name, minimap + District/Clock */}
         <div className="flex flex-col gap-1.5 pointer-events-auto">
+          <div className="hud-glass w-fit max-w-[180px] truncate rounded-lg border px-2.5 py-1 text-xs font-extrabold tracking-wide text-amber-300">
+            {playerName || 'Qamber'}
+          </div>
           <div className="hud-glass relative rounded-xl overflow-hidden border w-[112px] h-[112px] sm:w-[136px] sm:h-[136px]">
             <canvas
               ref={minimapRef}

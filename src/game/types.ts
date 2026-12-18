@@ -160,6 +160,7 @@ export interface GameSettings {
 }
 
 export interface SaveData {
+  playerName: string;
   version: number;
   savedAt: number;
   playerPos: { x: number; y: number; z: number; yaw: number };

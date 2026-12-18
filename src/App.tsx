@@ -27,6 +27,7 @@ import {
   VehicleUpgrades,
 } from './game/types';
 import { GameHud } from './components/GameHud';
+import { FullCityMap } from './components/FullCityMap';
 import { MobileControls } from './components/MobileControls';
 import { Modals } from './components/Modals';
 import { TitleOverlay } from './components/TitleOverlay';
@@ -69,6 +70,7 @@ export default function App() {
   });
   const [hud, setHud] = useState<HudSnapshot>(INITIAL_HUD);
   const [activeModal, setActiveModal] = useState<ActiveModal>(null);
+  const [showFullCityMap, setShowFullCityMap] = useState(false);
   const [toast, setToast] = useState<{ msg: string; tone: 'info' | 'success' | 'warn' } | null>(null);
   const [standbyMessage, setStandbyMessage] = useState<string | null>(null);
   const [isTouchOrNarrow, setIsTouchOrNarrow] = useState<boolean>(() =>
@@ -282,8 +284,11 @@ export default function App() {
           onOpenModal={openModalFromHud}
           onInteractPrompt={() => engineRef.current?.triggerInteractOrVehicle()}
           onExitInterior={() => engineRef.current?.exitPropertyInterior()}
+          onOpenMap={() => setShowFullCityMap(true)}
         />
       )}
+
+      {showFullCityMap && <FullCityMap hud={hud} onClose={() => setShowFullCityMap(false)} />}
 
       {/* Mobile Touch Controls */}
       {showMobile && (

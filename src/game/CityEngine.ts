@@ -852,14 +852,15 @@ export class CityEngine {
 
     if (this.phase === 'title') {
       // Live World Camera Tour Flyover
-      const angle = elapsedSec * 0.14;
-      const radius = 86;
+      const angle = elapsedSec * 0.075;
+      const radius = 112;
+      // Lower cinematic skyline orbit: show more street depth and less top-down city.
       this.camera.position.set(
         Math.cos(angle) * radius,
-        36 + Math.sin(elapsedSec * 0.25) * 6,
+        23 + Math.sin(elapsedSec * 0.18) * 2.2,
         Math.sin(angle) * radius
       );
-      this.camera.lookAt(-10, 14, -22);
+      this.camera.lookAt(-10, 11, -22);
       this.aiManager.update(dt, 999, 999, 0, lightsOn, this.cityHandles);
       this.sound.updateContinuous(false, 0, 1, 0, true);
       this.justPressed.clear();

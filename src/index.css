@@ -94,3 +94,51 @@
 .title-screen .title-menu-panel button { min-height: 48px; letter-spacing: .01em; }
 .title-screen .title-menu-panel button:first-child { box-shadow: 0 8px 24px rgba(218, 143, 36, .18); }
 .title-control-hint { color: rgba(241,245,249,.88); }
+
+
+/* Original cinematic City Life Simulator lobby — no third-party game branding */
+.cinematic-lobby {
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, rgba(3,7,13,.52) 0%, rgba(3,7,13,.12) 38%, rgba(3,7,13,.72) 100%),
+    linear-gradient(90deg, rgba(3,7,13,.5), transparent 50%, rgba(3,7,13,.26));
+  color: #f8fafc;
+}
+.cinematic-lobby::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(128deg, transparent 0 24%, rgba(5,10,18,.26) 24.2% 24.7%, transparent 25% 100%),
+    linear-gradient(310deg, transparent 0 31%, rgba(4,9,16,.32) 31.2% 31.8%, transparent 32% 100%),
+    radial-gradient(ellipse at 50% 43%, rgba(11,19,31,.04), rgba(2,6,12,.36) 72%);
+}
+.lobby-topbar { text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+.lobby-overline, .lobby-version { font-size: 10px; font-weight: 900; letter-spacing: .2em; color: rgba(241,245,249,.88); }
+.lobby-live-dot { display:inline-block; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#e9ad55; box-shadow:0 0 13px #e9ad55; }
+.lobby-version span { color:#efb75f; }
+.lobby-center { text-shadow: 0 5px 28px rgba(0,0,0,.8); }
+.lobby-scene-label { color:#f0bd72; font-size:clamp(9px,1vw,12px); font-weight:900; letter-spacing:.42em; margin-bottom:13px; }
+.lobby-title-lockup { position:relative; padding:clamp(12px,2vw,22px) clamp(24px,5vw,62px); border:1px solid rgba(255,255,255,.24); background:linear-gradient(135deg,rgba(7,13,24,.52),rgba(23,32,48,.18)); box-shadow:0 24px 70px rgba(0,0,0,.32), inset 0 1px rgba(255,255,255,.16); transform:skewX(-3deg); }
+.lobby-title-small { font-size:clamp(18px,3vw,34px); line-height:.85; font-weight:950; letter-spacing:.34em; color:#f7d59f; }
+.lobby-title-main { font-size:clamp(64px,13vw,150px); line-height:.82; font-weight:1000; letter-spacing:-.065em; color:#fff; -webkit-text-stroke:1px rgba(255,255,255,.55); }
+.lobby-title-bottom { margin-top:12px; font-size:clamp(13px,2.2vw,25px); font-weight:950; letter-spacing:.3em; color:#e7edf5; }
+.lobby-title-bottom span { color:#f0b85e; }
+.lobby-tagline { margin-top:16px; color:rgba(241,245,249,.86); font-size:clamp(8px,1vw,11px); font-weight:800; letter-spacing:.28em; }
+.lobby-menu { background:linear-gradient(145deg,rgba(5,10,18,.88),rgba(13,22,34,.76)); border-color:rgba(226,232,240,.24); box-shadow:0 20px 55px rgba(0,0,0,.48),inset 0 1px rgba(255,255,255,.1); backdrop-filter:blur(18px); }
+.lobby-primary { color:#10151d; background:linear-gradient(110deg,#f5d08c,#d99742); box-shadow:0 8px 24px rgba(217,151,66,.22); transition:filter .18s ease,transform .18s ease; }
+.lobby-secondary { color:#e5edf6; background:rgba(21,32,47,.78); border:1px solid rgba(148,163,184,.26); transition:background .18s ease,border-color .18s ease,transform .18s ease; }
+.lobby-menu button:hover { filter:brightness(1.12); transform:translateY(-1px); border-color:rgba(240,184,94,.65); }
+.lobby-footer-info { color:rgba(226,232,240,.86); text-shadow:0 2px 12px rgba(0,0,0,.9); }
+.lobby-location { display:flex; justify-content:flex-end; align-items:center; gap:8px; margin-bottom:8px; color:#f2c47d; font-size:10px; font-weight:900; letter-spacing:.18em; }
+.lobby-footer-info p { font-size:9px; font-weight:800; letter-spacing:.12em; }
+.lobby-footer-info p span { color:#edb65d; padding:0 4px; }
+@media (max-width:640px) {
+  .lobby-overline,.lobby-version { font-size:8px; letter-spacing:.12em; }
+  .lobby-title-lockup { padding:14px 22px; }
+  .lobby-bottom { gap:10px; }
+  .lobby-menu { max-width:100%; }
+}
+@media (prefers-reduced-motion: reduce) { .lobby-menu button { transition:none; } }

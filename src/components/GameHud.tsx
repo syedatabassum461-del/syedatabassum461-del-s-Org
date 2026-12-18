@@ -165,12 +165,12 @@ export const GameHud: React.FC<GameHudProps> = ({
       : Sun;
 
   return (
-    <div className="fixed inset-0 z-10 pointer-events-none p-3 sm:p-5 flex flex-col justify-between">
+    <div className="realistic-hud fixed inset-0 z-10 pointer-events-none p-3 sm:p-5 flex flex-col justify-between">
       {/* TOP BAR: Minimap (Left), Active Mission (Center), Stats & Utility Icons (Right) */}
       <div className="flex items-start justify-between gap-3">
         {/* Top-Left: Minimap + District/Clock */}
         <div className="flex flex-col gap-1.5 pointer-events-auto">
-          <div className="relative rounded-xl overflow-hidden border-2 border-slate-700/90 bg-slate-950/90 shadow-lg w-[112px] h-[112px] sm:w-[136px] sm:h-[136px]">
+          <div className="hud-glass relative rounded-xl overflow-hidden border w-[112px] h-[112px] sm:w-[136px] sm:h-[136px]">
             <canvas
               ref={minimapRef}
               width={136}
@@ -182,7 +182,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               N
             </span>
           </div>
-          <div className="bg-slate-950/90 border border-slate-700/80 rounded-lg px-2.5 py-1 flex items-center gap-2 text-xs shadow">
+          <div className="hud-glass border rounded-lg px-2.5 py-1 flex items-center gap-2 text-xs">
             <WeatherIcon className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <span className="font-mono tabular-nums text-slate-200 font-semibold">
               {formatClock(hud.worldTimeHours)}
@@ -195,7 +195,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
         {/* Top-Center: Active Mission Objective Strip */}
         {hud.activeMission && (
-          <div className="bg-slate-950/90 border border-amber-500/70 rounded-xl px-3.5 py-2 shadow-lg max-w-xs sm:max-w-md text-center pointer-events-auto">
+          <div className="hud-glass hud-mission border rounded-xl px-3.5 py-2 max-w-xs sm:max-w-md text-center pointer-events-auto">
             <div className="flex items-center justify-center gap-2 text-[11px] uppercase tracking-wider text-amber-400 font-bold">
               <span>{hud.activeMission.def.title}</span>
               {hud.activeMission.timeRemainingSec !== null && (
@@ -215,7 +215,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
         {/* Top-Right: Money, Health/Stamina, and Quick Utility Buttons */}
         <div className="flex flex-col items-end gap-2 pointer-events-auto">
-          <div className="bg-slate-950/90 border border-slate-700/80 rounded-xl px-3 py-2 shadow-lg flex items-center gap-3">
+          <div className="hud-glass border rounded-xl px-3 py-2 flex items-center gap-3">
             <button
               type="button"
               onClick={() => onOpenModal('economy')}
@@ -250,7 +250,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
           {/* Quick Utility Buttons */}
           <div className="flex items-center gap-1.5">
-            <button type="button" onClick={onOpenMap} aria-label="Open City Road Map" title="City Road Map" className="h-9 px-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-emerald-500/70 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
+            <button type="button" onClick={onOpenMap} aria-label="Open City Road Map" title="City Road Map" className="hud-action h-9 px-2.5 rounded-lg border text-emerald-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
               <Map className="w-4 h-4" />
               <span className="hidden sm:inline">Map</span>
             </button>
@@ -270,7 +270,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               onClick={() => onOpenModal('jobs')}
               aria-label="Jobs and Missions"
               title="Jobs & Missions"
-              className="h-9 px-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
+              className="hud-action h-9 px-2.5 rounded-lg border text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <Briefcase className="w-4 h-4" />
               <span className="hidden sm:inline">Jobs</span>
@@ -280,7 +280,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               onClick={() => onOpenModal('garage')}
               aria-label="Vehicle Garage"
               title="Garage"
-              className="h-9 px-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-sky-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
+              className="hud-action h-9 px-2.5 rounded-lg border text-sky-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <Car className="w-4 h-4" />
               <span className="hidden sm:inline">Garage</span>
@@ -290,7 +290,7 @@ export const GameHud: React.FC<GameHudProps> = ({
               onClick={() => onOpenModal('properties')}
               aria-label="Real Estate Properties"
               title="Properties"
-              className="h-9 px-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"
+              className="hud-action h-9 px-2.5 rounded-lg border text-emerald-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <Building2 className="w-4 h-4" />
               <span className="hidden sm:inline">Homes</span>
@@ -303,7 +303,7 @@ export const GameHud: React.FC<GameHudProps> = ({
                 onToggleMute();
               }}
               aria-label={muted ? 'Unmute Audio' : 'Mute Audio'}
-              className="w-9 h-9 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-slate-700/80 text-slate-200 flex items-center justify-center shadow cursor-pointer"
+              className="hud-action w-9 h-9 rounded-lg border text-slate-200 flex items-center justify-center cursor-pointer"
             >
               {muted ? <VolumeX className="w-4 h-4 text-rose-400" /> : <Volume2 className="w-4 h-4" />}
             </button>
@@ -332,7 +332,7 @@ export const GameHud: React.FC<GameHudProps> = ({
           <button
             type="button"
             onClick={onInteractPrompt}
-            className="pointer-events-auto bg-slate-950/92 hover:bg-slate-900 border border-amber-400/75 text-slate-100 px-4 py-2 rounded-xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold cursor-pointer mb-1"
+            className="hud-glass hud-interact pointer-events-auto border text-slate-100 px-4 py-2 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold cursor-pointer mb-1"
           >
             <span className="px-2 py-0.5 rounded bg-amber-400 text-slate-950 font-black">
               {hud.nearbyPrompt.key}
@@ -343,7 +343,7 @@ export const GameHud: React.FC<GameHudProps> = ({
 
         {/* Vehicle Speedometer & Fuel Gauge */}
         {hud.inVehicle ? (
-          <div className="bg-slate-950/90 border border-slate-700/80 rounded-xl px-4 py-2.5 shadow-xl min-w-[148px] text-right">
+          <div className="hud-glass hud-speed-panel border rounded-xl px-4 py-2.5 min-w-[148px] text-right">
             <div className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold truncate">
               {hud.vehicleName}
             </div>

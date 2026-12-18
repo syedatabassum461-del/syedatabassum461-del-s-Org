@@ -250,6 +250,10 @@ export const GameHud: React.FC<GameHudProps> = ({
 
           {/* Quick Utility Buttons */}
           <div className="flex items-center gap-1.5">
+            <button type="button" onClick={onOpenMap} aria-label="Open City Road Map" title="City Road Map" className="h-9 px-2.5 rounded-lg bg-slate-950/90 hover:bg-slate-800 border border-emerald-500/70 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
+              <Map className="w-4 h-4" />
+              <span className="hidden sm:inline">Map</span>
+            </button>
             {hud.insidePropertyId && (
               <button
                 type="button"

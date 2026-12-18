@@ -167,14 +167,34 @@ export class CityEngine {
     });
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.1;
-    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.renderer.toneMappingExposure = 1.0;
+    this.renderer.shadowMap.enabled = !this.isSoftwareGl;\n    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setSize(container.clientWidth || window.innerWidth, container.clientHeight || window.innerHeight);
     this.applyQualityPreset(initialSave.settings.quality);
 
     container.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
+    // Outdoor city lighting: hemisphere fill + warm sun direction.
+    this.scene.background = new THREE.Color('#9bb9cf');
+    this.scene.fog = new THREE.Fog('#9bb9cf', 190, 520);
+    const skyFill = new THREE.HemisphereLight(0xd8eaff, 0x555044, 1.05);
+    this.scene.add(skyFill);
+    const sunLight = new THREE.DirectionalLight(0xffe2bd, 2.15);
+    sunLight.position.set(-110, 180, 95);
+    sunLight.castShadow = !this.isSoftwareGl;
+    sunLight.shadow.mapSize.set(1024, 1024);
+    sunLight.shadow.camera.left = -230;
+    sunLight.shadow.camera.right = 230;
+    sunLight.shadow.camera.top = 230;
+    sunLight.shadow.camera.bottom = -230;
+    sunLight.shadow.camera.near = 1;
+    sunLight.shadow.camera.far = 480;
+    sunLight.shadow.bias = -0.00018;
+    this.scene.add(sunLight);
+    const coolBounce = new THREE.DirectionalLight(0x9fc9ff, 0.32);
+    coolBounce.position.set(120, 55, -140);
+    this.scene.add(coolBounce);
     this.camera = new THREE.PerspectiveCamera(
       62,
       (container.clientWidth || window.innerWidth) / Math.max(1, container.clientHeight || window.innerHeight),

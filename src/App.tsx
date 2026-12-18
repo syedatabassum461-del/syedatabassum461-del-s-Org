@@ -64,6 +64,7 @@ export default function App() {
 
   const [existingSave, setExistingSave] = useState<SaveData | null>(() => loadFromLocalStorage());
   const [saveData, setSaveData] = useState<SaveData>(() => existingSave ?? createInitialSaveData());
+  const [playerName, setPlayerName] = useState<string>(() => (existingSave?.playerName || 'Qamber'));
   const [phase, setPhase] = useState<GamePhase>(() => {
     const params = new URLSearchParams(window.location.search);
     return params.get('autostart') === '1' ? 'playing' : 'title';
@@ -162,7 +163,7 @@ export default function App() {
           engineRef.current?.syncSaveData(existingSave, true);
           engineRef.current?.setPhase('playing');
         } else {
-          const fresh = createInitialSaveData();
+          const fresh = { ...createInitialSaveData(), playerName: playerName.trim() || 'Qamber' };
           setSaveData(fresh);
           engineRef.current?.syncSaveData(fresh, true);
           engineRef.current?.setPhase('playing');
@@ -197,10 +198,10 @@ export default function App() {
 
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [phase, activeModal, existingSave]);
+  }, [phase, activeModal, existingSave, playerName]);
 
   const startNewGame = () => {
-    const fresh = createInitialSaveData();
+    const fresh = { ...createInitialSaveData(), playerName: playerName.trim() || 'Qamber' };
     setSaveData(fresh);
     saveToLocalStorage(fresh);
     setExistingSave(fresh);
@@ -214,6 +215,7 @@ export default function App() {
   const continueGame = () => {
     const loaded = loadFromLocalStorage() ?? saveData;
     setSaveData(loaded);
+    setPlayerName(loaded.playerName || 'Qamber');
     setActiveModal(null);
     setStandbyMessage(null);
     engineRef.current?.syncSaveData(loaded, true);
@@ -261,6 +263,17 @@ export default function App() {
       {phase === 'title' && !activeModal && (
         <TitleOverlay
           hasSave={!!existingSave}
+          playerName={playerName}
+          onPlayerNameChange={(name) => {
+            const cleanName = name.slice(0, 20);
+            setPlayerName(cleanName);
+            setSaveData((prev) => {
+              const next = { ...prev, playerName: cleanName };
+              saveToLocalStorage(next);
+              setExistingSave(next);
+              return next;
+            });
+          }}
           onNewGame={startNewGame}
           onContinueGame={continueGame}
           onOpenModal={(m) => setActiveModal(m)}
@@ -274,6 +287,7 @@ export default function App() {
       {/* Playing HUD */}
       {(phase === 'playing' || (phase === 'paused' && activeModal)) && (
         <GameHud
+          playerName={saveData.playerName || 'Qamber'}
           hud={hud}
           muted={saveData.settings.muted}
           onToggleMute={() => {

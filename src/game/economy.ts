@@ -296,6 +296,7 @@ export function deserializeSaveData(raw: string | null): SaveData | null {
     return {
       ...base,
       ...parsed,
+      playerName: typeof parsed.playerName === 'string' && parsed.playerName.trim() ? parsed.playerName.trim().slice(0, 20) : 'Qamber',
       customization: { ...base.customization, ...(parsed.customization ?? {}) },
       settings: { ...base.settings, ...(parsed.settings ?? {}) },
       ownedVehicles:

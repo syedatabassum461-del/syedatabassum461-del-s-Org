@@ -24,22 +24,22 @@ export const DISTRICT_LABELS: Record<DistrictId, string> = {
 export const VEHICLE_CATALOG: VehicleSpec[] = [
   {
     id: 'apex_gt',
-    name: 'Apex GT Coupe',
+    name: 'Redline SV Supercar',
     category: 'car',
     bodyStyle: 'sports',
-    price: 42000,
-    maxSpeed: 54, // ~194 km/h
-    acceleration: 24,
+    price: 68000,
+    maxSpeed: 62, // ~223 km/h
+    acceleration: 27,
     braking: 36,
-    handling: 2.9,
+    handling: 3.15,
     fuelCapacity: 60,
     fuelBurnRate: 0.42,
     mass: 1380,
-    width: 2.05,
-    length: 4.5,
-    height: 1.28,
-    defaultColor: '#e11d48',
-    description: 'Twin-turbo rear-wheel sports coupe built for expressway speed.',
+    width: 2.08,
+    length: 4.62,
+    height: 1.16,
+    defaultColor: '#e10620',
+    description: 'Low-slung red exotic supercar with an angular body, rear wing and high-speed handling.',
   },
   {
     id: 'aurelia_sedan',

@@ -267,12 +267,12 @@ export default function App() {
           onPlayerNameChange={(name) => {
             const cleanName = name.slice(0, 20);
             setPlayerName(cleanName);
-            setSaveData((prev) => {
-              const next = { ...prev, playerName: cleanName };
-              saveToLocalStorage(next);
-              setExistingSave(next);
-              return next;
-            });
+            setSaveData((prev) => ({ ...prev, playerName: cleanName }));
+            if (existingSave) {
+              const updatedSave = { ...existingSave, playerName: cleanName };
+              saveToLocalStorage(updatedSave);
+              setExistingSave(updatedSave);
+            }
           }}
           onNewGame={startNewGame}
           onContinueGame={continueGame}

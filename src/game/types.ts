@@ -62,10 +62,13 @@ export interface OwnedVehicleRecord {
   upgrades: VehicleUpgrades;
 }
 
+export type CharacterGender = 'female' | 'male';
+
 export type OutfitStyle = 'casual' | 'streetwear' | 'business' | 'sport' | 'jacket';
 export type HairStyle = 'short' | 'slick' | 'bob' | 'mohawk' | 'cap';
 
 export interface PlayerCustomization {
+  gender: CharacterGender;
   outfit: OutfitStyle;
   hair: HairStyle;
   skinColor: string;

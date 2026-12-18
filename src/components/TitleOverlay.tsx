@@ -21,53 +21,13 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
 }) => {
   return (
     <div className="title-screen fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-6 sm:p-10">
-      {/* Upper-Left Negative Space Title Lockup */}
+      {/* Minimal cinematic game identity */}
       <div className="max-w-md pointer-events-auto">
-        <div className="mb-5">
-          <svg
-            viewBox="0 0 420 112"
-            className="w-full max-w-[390px] h-auto drop-shadow-[0_6px_18px_rgba(0,0,0,0.65)]"
-            aria-label="City Life Simulator 3D"
-          >
-            {/* Geometric skyline crest emblem */}
-            <g fill="#f8fafc" stroke="#0f172a" strokeWidth="2.5">
-              <rect x="6" y="42" width="14" height="52" rx="2" fill="#38bdf8" />
-              <rect x="24" y="18" width="18" height="76" rx="2" fill="#f8fafc" />
-              <polygon points="33,4 28,18 38,18" fill="#f59e0b" />
-              <rect x="46" y="34" width="14" height="60" rx="2" fill="#94a3b8" />
-              <path d="M2 94 H64" stroke="#f59e0b" strokeWidth="3.5" strokeLinecap="round" />
-            </g>
-
-            {/* Primary Display Typography */}
-            <text
-              x="76"
-              y="48"
-              fill="#f8fafc"
-              stroke="#020617"
-              strokeWidth="5"
-              paintOrder="stroke fill"
-              fontFamily="system-ui, -apple-system, sans-serif"
-              fontWeight="900"
-              fontSize="36"
-              letterSpacing="1.5"
-            >
-              CITY LIFE
-            </text>
-            <text
-              x="77"
-              y="82"
-              fill="#fbbf24"
-              stroke="#020617"
-              strokeWidth="4.5"
-              paintOrder="stroke fill"
-              fontFamily="system-ui, -apple-system, sans-serif"
-              fontWeight="800"
-              fontSize="24"
-              letterSpacing="4.2"
-            >
-              SIMULATOR 3D
-            </text>
-          </svg>
+        <div className="title-brand mb-6">
+          <div className="title-brand-kicker">OPEN WORLD EXPERIENCE</div>
+          <div className="title-brand-name">CITY LIFE</div>
+          <div className="title-brand-subtitle">SIMULATOR <span>3D</span></div>
+          <div className="title-brand-rule" />
         </div>
 
         {/* Main Menu Stack */}

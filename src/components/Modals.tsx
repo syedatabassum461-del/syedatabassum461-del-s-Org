@@ -457,6 +457,27 @@ export const Modals: React.FC<ModalsProps> = ({
       <ModalFrame title="Character Customization" icon={<User className="w-5 h-5 text-emerald-400" />} onClose={onClose}>
         <div className="space-y-4">
           <div>
+            <h3 className="text-xs uppercase font-bold text-slate-400 mb-2">Character Type</h3>
+            <div className="grid grid-cols-2 gap-2">
+              {(['female', 'male'] as const).map((gender) => (
+                <button
+                  key={gender}
+                  type="button"
+                  onClick={() => onUpdateCustomization({ ...c, gender })}
+                  className={`py-3 rounded-xl border text-sm font-bold capitalize cursor-pointer ${
+                    (c.gender ?? 'female') === gender
+                      ? 'bg-violet-600/30 border-violet-400 text-white'
+                      : 'bg-slate-950/70 border-slate-800 text-slate-300 hover:border-slate-600'
+                  }`}
+                >
+                  {gender === 'female' ? 'Female Character' : 'Male Character'}
+                </button>
+              ))}
+            </div>
+            <p className="text-[11px] text-slate-400 mt-2">Choose your player model profile. Your choice is saved with game progress.</p>
+          </div>
+
+          <div>
             <h3 className="text-xs uppercase font-bold text-slate-400 mb-2">Outfits</h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
               {OUTFIT_PRESETS.map((o) => {

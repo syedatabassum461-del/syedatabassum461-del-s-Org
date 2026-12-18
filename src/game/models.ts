@@ -75,7 +75,8 @@ export function buildPlayerRig(
   torsoGroup.position.y = 1.05;
   bodyPivot.add(torsoGroup);
 
-  const torsoMesh = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.56, 0.26), shirtMat);
+  const torsoMesh = new THREE.Mesh(new THREE.CapsuleGeometry(0.19, 0.28, 6, 16), shirtMat);
+  torsoMesh.scale.set(1.18, 1.0, 0.78);
   torsoMesh.castShadow = true;
   torsoGroup.add(torsoMesh);
 
@@ -98,7 +99,8 @@ export function buildPlayerRig(
   neck.position.y = -0.02;
   head.add(neck);
 
-  const cranium = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.3, 0.28), skinMat);
+  const cranium = new THREE.Mesh(new THREE.SphereGeometry(0.155, 24, 18), skinMat);
+  cranium.scale.set(0.92, 1.08, 0.94);
   cranium.position.y = 0.15;
   cranium.castShadow = true;
   head.add(cranium);
@@ -182,12 +184,14 @@ export function buildPlayerRig(
     hairMohawk.visible = c.hair === 'mohawk';
     hairCap.visible = c.hair === 'cap';
 
+    // Keep older saved games compatible while applying the selected character silhouette.
+    const gender = c.gender ?? 'male';
     // Outfit proportions / accessories
     backpack.visible = c.outfit === 'casual' || c.outfit === 'streetwear';
     torsoMesh.scale.set(
-      c.outfit === 'jacket' || c.outfit === 'business' ? 1.08 : 1.0,
+      (gender === 'female' ? 1.12 : 1.18) * (c.outfit === 'jacket' || c.outfit === 'business' ? 1.04 : 1),
       1,
-      c.outfit === 'jacket' ? 1.08 : 1.0
+      c.outfit === 'jacket' ? 0.84 : 0.78
     );
     shirtMat.roughness = c.outfit === 'jacket' ? 0.35 : c.outfit === 'business' ? 0.65 : 0.8;
   };

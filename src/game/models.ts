@@ -345,6 +345,49 @@ export function buildVehicleRig(
       const strutR = strutL.clone();
       strutR.position.x = w * 0.28;
       chassis.add(spoilerWing, strutL, strutR);
+
+      // Low, angular supercar styling: hood, side intakes, skirts and rear diffuser.
+      const carbonMat = new THREE.MeshStandardMaterial({ color: '#090d14', roughness: 0.42, metalness: 0.48 });
+      const darkGlassMat = new THREE.MeshPhysicalMaterial({ color: '#07111f', roughness: 0.12, metalness: 0.18, clearcoat: 1 });
+      const accentRedMat = new THREE.MeshStandardMaterial({ color: '#ff263d', emissive: '#7f1020', emissiveIntensity: 0.18, roughness: 0.24, metalness: 0.55 });
+      const hood = new THREE.Mesh(new THREE.BoxGeometry(w * 0.82, 0.09, l * 0.27), bodyPaintMat);
+      hood.position.set(0, baseY + lowerH * 0.43, l * 0.34);
+      hood.rotation.x = -0.035;
+      hood.castShadow = true;
+      const roof = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, 0.08, l * 0.24), bodyPaintMat);
+      roof.position.set(0, baseY + lowerH + cabinH * 0.84, -l * 0.035);
+      roof.rotation.x = -0.08;
+      const windshield = new THREE.Mesh(new THREE.BoxGeometry(w * 0.68, 0.035, l * 0.2), darkGlassMat);
+      windshield.position.set(0, baseY + lowerH + cabinH * 0.53, l * 0.075);
+      windshield.rotation.x = -0.42;
+      const rearGlass = new THREE.Mesh(new THREE.BoxGeometry(w * 0.62, 0.035, l * 0.16), darkGlassMat);
+      rearGlass.position.set(0, baseY + lowerH + cabinH * 0.56, -l * 0.19);
+      rearGlass.rotation.x = 0.38;
+      chassis.add(hood, roof, windshield, rearGlass);
+
+      for (const side of [-1, 1]) {
+        const skirt = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.12, l * 0.58), carbonMat);
+        skirt.position.set(side * (w * 0.48), wheelR * 0.86, 0);
+        const intake = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.19, l * 0.16), carbonMat);
+        intake.position.set(side * (w * 0.49), baseY + 0.02, -l * 0.12);
+        const mirror = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.09, 0.2), bodyPaintMat);
+        mirror.position.set(side * (w * 0.49), baseY + lowerH + 0.12, l * 0.13);
+        chassis.add(skirt, intake, mirror);
+      }
+
+      const rearDiffuser = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.12, 0.22), carbonMat);
+      rearDiffuser.position.set(0, baseY - 0.13, -l * 0.49);
+      const rearVent = new THREE.Mesh(new THREE.BoxGeometry(w * 0.48, 0.055, 0.12), carbonMat);
+      rearVent.position.set(0, baseY + lowerH * 0.52, -l * 0.43);
+      const rearLightBar = new THREE.Mesh(new THREE.BoxGeometry(w * 0.76, 0.075, 0.035), accentRedMat);
+      rearLightBar.position.set(0, baseY + 0.14, -l * 0.505);
+      chassis.add(rearDiffuser, rearVent, rearLightBar);
+      for (const side of [-1, 1]) {
+        const exhaust = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 12), chromeMat);
+        exhaust.rotation.x = Math.PI / 2;
+        exhaust.position.set(side * w * 0.25, baseY - 0.06, -l * 0.51);
+        chassis.add(exhaust);
+      }
     } else if (spec.bodyStyle === 'taxi') {
       const signMat = new THREE.MeshStandardMaterial({
         color: '#fef08a',

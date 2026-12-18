@@ -439,6 +439,101 @@ export function buildCityData(): {
     label: 'Boardwalk Grill',
   });
 
+  // --- 6B. SUNSHORE COAST EXPANSION (original tropical open-world district) ---
+  // A marina, resort strip and hillside homes give the waterfront a denser,
+  // explorable coastal-city feel without copying another game's map.
+  addBuilding({
+    id: 'sunshore_marina_club',
+    x: -150,
+    z: 150,
+    w: 28,
+    d: 22,
+    h: 12,
+    district: 'waterfront',
+    style: 'restaurant',
+    color: '#f1f5f9',
+    accentColor: '#0e7490',
+    label: 'Sunshore Marina Club',
+  });
+  addBuilding({
+    id: 'oceanview_resort',
+    x: 90,
+    z: 150,
+    w: 30,
+    d: 22,
+    h: 26,
+    district: 'waterfront',
+    style: 'apartment',
+    color: '#fef3c7',
+    accentColor: '#0891b2',
+    label: 'Oceanview Resort',
+  });
+  addBuilding({
+    id: 'palm_bay_villas',
+    x: 150,
+    z: 150,
+    w: 24,
+    d: 20,
+    h: 10,
+    district: 'waterfront',
+    style: 'house',
+    color: '#ffedd5',
+    accentColor: '#c2410c',
+    label: 'Palm Bay Villas',
+  });
+  addBuilding({
+    id: 'coastal_market',
+    x: -90,
+    z: 150,
+    w: 22,
+    d: 18,
+    h: 9,
+    district: 'waterfront',
+    style: 'shop',
+    color: '#e0f2fe',
+    accentColor: '#0284c7',
+    label: 'Coastal Market',
+  });
+  addBuilding({
+    id: 'midtown_cinema',
+    x: 150,
+    z: -30,
+    w: 24,
+    d: 20,
+    h: 13,
+    district: 'shopping',
+    style: 'shop',
+    color: '#312e81',
+    accentColor: '#f472b6',
+    label: 'Starlight Cinema',
+  });
+  addBuilding({
+    id: 'northside_lofts',
+    x: 90,
+    z: -150,
+    w: 24,
+    d: 20,
+    h: 18,
+    district: 'residential',
+    style: 'apartment',
+    color: '#cbd5e1',
+    accentColor: '#64748b',
+    label: 'Northside Lofts',
+  });
+  addBuilding({
+    id: 'civic_fire_station',
+    x: -30,
+    z: 150,
+    w: 22,
+    d: 18,
+    h: 10,
+    district: 'civic',
+    style: 'shop',
+    color: '#fee2e2',
+    accentColor: '#dc2626',
+    label: 'Waterfront Fire Station',
+  });
+
   // Add all purchasable/rentable properties as distinct buildings + interactive spots
   for (const prop of PROPERTY_CATALOG) {
     addBuilding({

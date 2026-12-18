@@ -421,6 +421,7 @@ export const DEFAULT_SETTINGS: GameSettings = {
 
 export function createInitialSaveData(): SaveData {
   return {
+    playerName: 'Qamber',
     version: 1,
     savedAt: Date.now(),
     playerPos: { x: 8, y: 0.1, z: 22, yaw: Math.PI }, // Facing Downtown Plaza & main skyscraper landmark

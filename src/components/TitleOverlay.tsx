@@ -12,68 +12,53 @@ interface TitleOverlayProps {
 }
 
 export const TitleOverlay: React.FC<TitleOverlayProps> = ({
-  hasSave,
-  onNewGame,
-  onContinueGame,
-  onOpenModal,
-  onExitStandby,
-  standbyMessage,
-}) => {
-  return (
-    <div className="title-screen cinematic-lobby fixed inset-0 z-20 pointer-events-none flex flex-col items-center justify-between px-4 py-5 sm:px-8 sm:py-7">
-      <div className="lobby-topbar pointer-events-auto flex w-full items-center justify-between">
-        <div className="lobby-overline"><span className="lobby-live-dot" /> OPEN WORLD · CITY EDITION</div>
-        <div className="lobby-version">CITY LIFE SIMULATOR <span>3D</span></div>
-      </div>
+  hasSave, onNewGame, onContinueGame, onOpenModal, onExitStandby, standbyMessage,
+}) => (
+  <div className="title-screen cinematic-lobby-v2 fixed inset-0 z-20 flex items-center overflow-hidden">
+    <div className="lobby-v2-shade" aria-hidden="true" />
+    <div className="lobby-v2-collage" aria-hidden="true">
+      <div className="lobby-v2-panel lobby-v2-villa" />
+      <div className="lobby-v2-panel lobby-v2-street" />
+      <div className="lobby-v2-panel lobby-v2-beach" />
+    </div>
 
-      <main className="lobby-center pointer-events-none flex w-full flex-1 flex-col items-center justify-center text-center">
-        <div className="lobby-scene-label">YOUR CITY. YOUR STORY.</div>
-        <div className="lobby-title-lockup" aria-label="City Life Simulator 3D">
-          <div className="lobby-title-small">CITY</div>
-          <div className="lobby-title-main">LIFE</div>
-          <div className="lobby-title-bottom">SIMULATOR <span>3D</span></div>
+    <div className="lobby-v2-content relative z-10 flex h-full w-full flex-col justify-between p-5 sm:p-8 lg:p-10">
+      <header className="flex items-center justify-between gap-4">
+        <div className="lobby-v2-kicker"><span /> OPEN WORLD EXPERIENCE</div>
+        <div className="lobby-v2-edition">CITY LIFE <b>3D</b></div>
+      </header>
+
+      <main className="lobby-v2-main flex flex-1 flex-col justify-center">
+        <div className="lobby-v2-brand">
+          <div className="lobby-v2-brand-overline">WELCOME TO YOUR WORLD</div>
+          <h1><span>CITY LIFE</span><strong>SIMULATOR <i>3D</i></strong></h1>
+          <p>EXPLORE THE CITY. LIVE YOUR STORY.</p>
         </div>
-        <p className="lobby-tagline">LIVE THE CITY · BUILD YOUR STORY</p>
-      </main>
 
-      <div className="lobby-bottom pointer-events-auto flex w-full flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="title-menu-panel lobby-menu border rounded-2xl p-3 sm:p-4 space-y-2 w-full max-w-sm">
+        <nav className="lobby-v2-menu" aria-label="Main menu">
           {hasSave && (
-            <button type="button" data-start="true" onClick={onContinueGame}
-              className="lobby-primary w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-bold text-base cursor-pointer">
-              <Play className="w-5 h-5 fill-current" /> Continue Game
+            <button type="button" className="lobby-v2-button lobby-v2-primary" onClick={onContinueGame}>
+              <Play className="h-5 w-5 fill-current" /> <span>Continue Game</span><b>01</b>
             </button>
           )}
-          <button type="button" data-start={!hasSave ? 'true' : undefined} onClick={onNewGame}
-            className={`w-full flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl font-bold text-base cursor-pointer ${hasSave ? 'lobby-secondary' : 'lobby-primary'}`}>
-            {hasSave ? <RotateCcw className="w-4 h-4" /> : <Play className="w-5 h-5 fill-current" />}
-            New Game
+          <button type="button" className={`lobby-v2-button ${hasSave ? '' : 'lobby-v2-primary'}`} onClick={onNewGame}>
+            {hasSave ? <RotateCcw className="h-5 w-5" /> : <Play className="h-5 w-5 fill-current" />}
+            <span>New Game</span><b>02</b>
           </button>
-          <div className="grid grid-cols-2 gap-2">
-            <button type="button" onClick={() => onOpenModal('garage')} className="lobby-secondary flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-              <Car className="w-4 h-4 text-sky-300" /> Garage
-            </button>
-            <button type="button" onClick={() => onOpenModal('character')} className="lobby-secondary flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-              <User className="w-4 h-4 text-emerald-300" /> Character
-            </button>
-            <button type="button" onClick={() => onOpenModal('settings')} className="lobby-secondary flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-              <Settings className="w-4 h-4" /> Settings
-            </button>
-            <button type="button" onClick={onExitStandby} className="lobby-secondary flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm font-semibold cursor-pointer">
-              <LogOut className="w-4 h-4 text-rose-300" /> Exit
-            </button>
+          <div className="lobby-v2-menu-grid">
+            <button type="button" className="lobby-v2-button" onClick={() => onOpenModal('garage')}><Car /><span>Garage</span></button>
+            <button type="button" className="lobby-v2-button" onClick={() => onOpenModal('character')}><User /><span>Character</span></button>
+            <button type="button" className="lobby-v2-button" onClick={() => onOpenModal('settings')}><Settings /><span>Settings</span></button>
+            <button type="button" className="lobby-v2-button" onClick={onExitStandby}><LogOut /><span>Exit</span></button>
           </div>
-          {standbyMessage && <p className="text-xs text-amber-200 text-center pt-1">{standbyMessage}</p>}
-        </div>
+          {standbyMessage && <p className="lobby-v2-status">{standbyMessage}</p>}
+        </nav>
+      </main>
 
-        <div className="lobby-footer-info hidden sm:block text-right">
-          <div className="lobby-location"><MapPinned className="w-4 h-4" /> OPEN WORLD METROPOLIS</div>
-          <p>WASD MOVE <span>·</span> SHIFT RUN <span>·</span> SPACE JUMP <span>·</span> E INTERACT</p>
-        </div>
-        <div className="title-control-hint sm:hidden self-center px-3 py-2 rounded-lg text-[10px] font-semibold tracking-wide">
-          WASD Move · Shift Run · Space Jump · E Interact
-        </div>
-      </div>
+      <footer className="lobby-v2-footer flex items-end justify-between gap-4">
+        <div><span className="lobby-v2-footer-label"><MapPinned /> OPEN WORLD METROPOLIS</span><p>EXPLORE <i>·</i> DRIVE <i>·</i> BUILD YOUR DREAM LIFE</p></div>
+        <div className="lobby-v2-controls">WASD MOVE <i>·</i> SHIFT RUN <i>·</i> SPACE JUMP <i>·</i> E INTERACT</div>
+      </footer>
     </div>
-  );
-};
+  </div>
+);

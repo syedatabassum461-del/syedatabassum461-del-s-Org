@@ -20,7 +20,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
   standbyMessage,
 }) => {
   return (
-    <div className="fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-6 sm:p-10">
+    <div className="title-screen fixed inset-0 z-20 pointer-events-none flex flex-col justify-between p-6 sm:p-10">
       {/* Upper-Left Negative Space Title Lockup */}
       <div className="max-w-md pointer-events-auto">
         <div className="mb-5">
@@ -71,7 +71,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
         </div>
 
         {/* Main Menu Stack */}
-        <div className="bg-slate-950/85 border border-slate-700/70 rounded-2xl p-4 shadow-2xl space-y-2.5 w-full max-w-[300px]">
+        <div className="title-menu-panel border rounded-2xl p-4 space-y-2.5 w-full max-w-[300px]">
           {hasSave && (
             <button
               type="button"
@@ -144,7 +144,7 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
 
       {/* Flat Borderless Control Hint Line at Bottom Safe Margin */}
       <div className="w-full text-center pb-1">
-        <p className="inline-block px-3 py-1 rounded-lg bg-slate-950/65 text-xs sm:text-sm font-medium tracking-wide text-slate-100 shadow-lg">
+        <p className="title-control-hint inline-block px-3 py-1 rounded-lg text-xs sm:text-sm font-medium tracking-wide text-slate-100">
           WASD Move · Shift Run · Space Jump · E Vehicle · F Interact · Drag Look · Esc Pause
         </p>
       </div>

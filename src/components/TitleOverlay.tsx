@@ -4,6 +4,8 @@ import { ActiveModal } from '../game/types';
 
 interface TitleOverlayProps {
   hasSave: boolean;
+  playerName: string;
+  onPlayerNameChange: (name: string) => void;
   onNewGame: () => void;
   onContinueGame: () => void;
   onOpenModal: (modal: ActiveModal) => void;
@@ -12,7 +14,7 @@ interface TitleOverlayProps {
 }
 
 export const TitleOverlay: React.FC<TitleOverlayProps> = ({
-  hasSave, onNewGame, onContinueGame, onOpenModal, onExitStandby, standbyMessage,
+  hasSave, playerName, onPlayerNameChange, onNewGame, onContinueGame, onOpenModal, onExitStandby, standbyMessage,
 }) => (
   <div className="title-screen cinematic-lobby-v2 fixed inset-0 z-20 flex items-center overflow-hidden">
     <div className="lobby-v2-shade" aria-hidden="true" />
@@ -36,6 +38,18 @@ export const TitleOverlay: React.FC<TitleOverlayProps> = ({
         </div>
 
         <nav className="lobby-v2-menu" aria-label="Main menu">
+          <label className="mb-3 block max-w-sm text-xs font-bold uppercase tracking-widest text-slate-300">
+            Player username
+            <input
+              type="text"
+              value={playerName}
+              maxLength={20}
+              onChange={(event) => onPlayerNameChange(event.target.value)}
+              placeholder="Enter your username"
+              aria-label="Player username"
+              className="mt-2 w-full rounded-xl border border-white/20 bg-slate-950/80 px-4 py-3 text-sm font-semibold normal-case tracking-normal text-white outline-none transition focus:border-amber-400 focus:ring-2 focus:ring-amber-400/30"
+            />
+          </label>
           {hasSave && (
             <button type="button" className="lobby-v2-button lobby-v2-primary" onClick={onContinueGame}>
               <Play className="h-5 w-5 fill-current" /> <span>Continue Game</span><b>01</b>

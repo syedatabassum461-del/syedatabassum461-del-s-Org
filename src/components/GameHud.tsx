@@ -13,6 +13,7 @@ import {
   Cloud,
   CloudFog,
   DoorOpen,
+  Map,
 } from 'lucide-react';
 import { CITY_DATA, ROAD_COORDS } from '../game/cityLayout';
 import { ActiveModal, HudSnapshot } from '../game/types';
@@ -25,6 +26,7 @@ interface GameHudProps {
   onOpenModal: (modal: ActiveModal) => void;
   onInteractPrompt: () => void;
   onExitInterior: () => void;
+  onOpenMap: () => void;
 }
 
 function formatClock(hours: number): string {
@@ -43,6 +45,7 @@ export const GameHud: React.FC<GameHudProps> = ({
   onOpenModal,
   onInteractPrompt,
   onExitInterior,
+  onOpenMap,
 }) => {
   const minimapRef = useRef<HTMLCanvasElement | null>(null);
 

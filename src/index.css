@@ -56,15 +56,21 @@
 
 /* Cinematic title / front-end menu */
 .title-screen {
-  background: linear-gradient(90deg, rgba(2, 6, 14, .72) 0%, rgba(2, 6, 14, .28) 42%, transparent 72%),
-              linear-gradient(0deg, rgba(2, 6, 14, .58), transparent 28%);
+  background: linear-gradient(90deg, rgba(3, 8, 15, .88) 0%, rgba(3, 8, 15, .58) 30%, rgba(3, 8, 15, .08) 68%, transparent 100%),
+              linear-gradient(0deg, rgba(2, 6, 14, .62), transparent 34%);
 }
+.title-brand { color: #f8fafc; text-shadow: 0 3px 22px rgba(0,0,0,.72); }
+.title-brand-kicker { color: #c6d2df; font-size: 10px; font-weight: 800; letter-spacing: .34em; margin-bottom: 7px; }
+.title-brand-name { font-size: clamp(34px, 4vw, 54px); line-height: .96; font-weight: 900; letter-spacing: .045em; }
+.title-brand-subtitle { margin-top: 7px; color: #d7e1eb; font-size: 17px; font-weight: 700; letter-spacing: .31em; }
+.title-brand-subtitle span { color: #e7ad55; }
+.title-brand-rule { width: 74px; height: 3px; margin-top: 15px; background: linear-gradient(90deg, #e7ad55, rgba(231,173,85,0)); }
 .title-menu-panel {
-  background: linear-gradient(145deg, rgba(5, 11, 20, .91), rgba(15, 23, 42, .78));
-  border-color: rgba(148, 163, 184, .3);
-  box-shadow: 0 24px 65px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.08);
-  backdrop-filter: blur(18px) saturate(140%);
-  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  background: linear-gradient(145deg, rgba(5, 10, 17, .94), rgba(12, 21, 32, .84));
+  border-color: rgba(190, 205, 220, .22);
+  box-shadow: 0 28px 80px rgba(0,0,0,.58), inset 0 1px 0 rgba(255,255,255,.09);
+  backdrop-filter: blur(22px) saturate(125%);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
 }
 .title-screen button {
   transition: transform .16s ease, filter .16s ease, border-color .16s ease;
@@ -82,3 +88,9 @@
 @media (prefers-reduced-motion: reduce) {
   .title-screen button { transition: none; }
 }
+
+
+/* Cinematic lobby identity and restrained premium menu */
+.title-screen .title-menu-panel button { min-height: 48px; letter-spacing: .01em; }
+.title-screen .title-menu-panel button:first-child { box-shadow: 0 8px 24px rgba(218, 143, 36, .18); }
+.title-control-hint { color: rgba(241,245,249,.88); }

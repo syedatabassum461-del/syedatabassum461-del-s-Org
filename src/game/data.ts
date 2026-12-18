@@ -396,6 +396,7 @@ export const PAINT_SWATCHES = [
 ];
 
 export const DEFAULT_CUSTOMIZATION: PlayerCustomization = {
+  gender: 'female',
   outfit: 'casual',
   hair: 'short',
   skinColor: '#e0ac69',
